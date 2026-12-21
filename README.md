@@ -51,3 +51,9 @@ The initial tests check imports. The modules currently contain descriptions only
 5. Run documented studies and prepare figures and the research report.
 
 Keep generated outputs in `results/` and avoid committing virtual environments, caches, and large Abaqus databases.
+
+## Research documentation
+
+The [Day 01 research log](research_log/2026-12-21_day-01.md) records study progress, concepts understood, and practical work remaining. Daily entries live in `research_log/`.
+
+Use `references/study_notes/` for original study notes and `references/papers/` for reference papers. Preserve original documents and check that any files committed to this public repository may be shared.
