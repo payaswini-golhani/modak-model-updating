@@ -40,12 +40,18 @@ python -m pytest
 python -c "import src.fe_beam, src.iesm, src.rfm, src.metrics"
 ```
 
-The initial tests check imports. The modules currently contain descriptions only, so no model or updating experiment is runnable yet.
+Run the beam element, assembly, and analytical frequency comparison with
+
+```powershell
+python src/fe_beam.py
+```
+
+The tests include beam matrix and modal validation. IESM and RFM remain unimplemented.
 
 ## Planned stages
 
 1. Review the paper and record model assumptions and data provenance.
-2. Implement and validate the beam finite element model and modal analysis.
+2. Implement and validate the beam finite element model and modal analysis. The uniform baseline is in place.
 3. Add comparison metrics and tests using documented reference cases.
 4. Implement and validate IESM and RFM separately against the reference.
 5. Run documented studies and prepare figures and the research report.
@@ -55,5 +61,7 @@ Keep generated outputs in `results/` and avoid committing virtual environments, 
 ## Research documentation
 
 The [Day 01 research log](research_log/2026-12-21_day-01.md) records study progress, concepts understood, and practical work remaining. Daily entries live in `research_log/`.
+
+The [FEM baseline notes](research_log/fem_baseline.md) record the Section 4 study, length comparison, and validation limits.
 
 Use `references/study_notes/` for original study notes and `references/papers/` for reference papers. Preserve original documents and check that any files committed to this public repository may be shared.
