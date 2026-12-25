@@ -37,3 +37,15 @@ The 30-element FEM results agree with the analytical bending frequencies to with
 - Verify the paper's frequency range, thickness discrepancies, and numerical details against the full paper.
 - Reproduce the simulated experimental model and its modal properties and FRFs after verifying Table 1.
 - Implement and validate IESM and RFM separately after the baseline is established.
+
+## Stage 2 — Clean simulated modal data
+
+The local implementation now generates clean modal datasets for the nominal 5 mm beam and the Table 1 modified-thickness profile. It preserves full eigenvectors, extracts transverse displacements, and selects complete, 29-node and 15-node measurement sets. The latter correspond to the paper's 33.33% and 17.24% incomplete-data cases.
+
+Separate datasets were generated for the printed 9100 mm length and the unconfirmed 910 mm alternative. The 30-element discretisation remains a working interpretation. SciPy mass normalisation is our numerical convention. Raw eigenvector signs are retained.
+
+The complete test suite passed with 34 tests. Dataset dimensions and coordinate mappings were checked. No artificial noise or FRFs were generated.
+
+### Review and next milestone
+
+Stage 2 implementation is complete and awaiting code review and scientific verification. The length/frequency-range discrepancy and discretisation interpretation remain open. Next, implement and validate clean receptance FRFs before beginning IESM or RFM.
