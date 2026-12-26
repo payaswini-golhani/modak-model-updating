@@ -1,24 +1,32 @@
-# FEM baseline and Section 4 study
+# Undated — FEM baseline and Section 4 study
 
-## Study notes
+## 1. Objective
 
-The available [publisher excerpts](https://www.sciencedirect.com/science/article/pii/S0045794902000172) describe a fixed–fixed beam and compare updating with complete, incomplete, and noisy simulated experimental data. For complete data, the authors report convergence of both methods in roughly four to five iterations. For incomplete data, they report better performance from RFM in their study. Noise made iterations less stable for both methods.
+Establish a uniform fixed–fixed beam baseline and assess how the reference study motivates later model updating.
 
-The excerpts do not establish a specific cause for each IESM convergence failure. Limited modal information and poorly conditioned sensitivity systems are potential issues to investigate when the full formulation and case details are available. The full Section 4 tables and the reported seven-mode frequencies have not yet been verified.
+## 2. Work completed
 
-## Beam implementation
+The beam implementation supports two-node Euler–Bernoulli elements with axial displacement, transverse displacement and rotation at each node. Both ends constrain all three DOFs. Global assembly and a generalized symmetric eigenvalue solve are available. Later work added variable thickness and clean modal datasets.
 
-The straight, uniform, undamped Euler–Bernoulli model uses two-node elements with axial displacement, transverse displacement, and rotation at each node. The consistent mass matrix omits separate rotary inertia. Both ends constrain all three DOFs. The 30-element mesh is a validation choice for this implementation.
+The available publisher excerpts describe convergence of both updating methods in roughly four to five iterations for complete data, better performance from RFM for incomplete data in the studied cases, and less stable iterations with noise for both methods. These observations are specific to the study.
 
-The mesh has 31 total nodes, 93 global DOFs, and 87 free DOFs after fixing both ends. The model uses a rectangular section of width 50 mm and thickness 5 mm, with area 250 mm² and bending second moment of area 520.8333 mm⁴. The material inputs are E = 200,000 N/mm² and density = 7.8 × 10⁻⁹ tonne/mm³.
+## 3. Files created or modified
 
-Global assembly and a generalized symmetric eigenvalue solve are available in `src/fe_beam.py`. The bending-only comparison isolates transverse and rotational DOFs. Axial modes remain available in the full eigenvalue solve.
+- `src/fe_beam.py` contains assembly, boundary conditions and modal analysis.
+- `src/modal_data.py` and `experiments/generate_simulated_data.py` support the later Stage 2 workflow.
+- `research_log/fem_baseline.md` records the baseline and reference-study notes.
 
-## Length check
+## 4. Methodology
 
-The publisher's case-study excerpt prints 9,100 × 50 × 5 mm. The alternative 910 mm length is a sensitivity check only. With E = 200,000 N/mm² and density = 7.8 × 10⁻⁹ tonne/mm³, the analytical first and seventh bending frequencies are approximately 0.31428 and 7.79842 Hz for 9,100 mm, and 31.42782 and 779.84214 Hz for 910 mm. Bending frequencies scale with inverse length squared for this uniform beam.
+The uniform model uses width 50 mm, thickness 5 mm, area 250 mm² and second moment of area 520.8333 mm⁴. Material inputs are E = 200,000 N/mm² and density = 7.8 × 10⁻⁹ tonne/mm³. The consistent mass formulation omits separate rotary inertia. Bending-only comparisons isolate transverse and rotational DOFs; the full eigenproblem retains axial modes.
 
-| Bending mode | Analytical, 9,100 mm (Hz) | Analytical, 910 mm (Hz) |
+The working mesh uses 30 elements, 31 nodes, 93 global DOFs and 87 free DOFs. This mesh is an implementation interpretation.
+
+## 5. Validation and numerical results
+
+The first seven FEM bending frequencies agree with analytical values within 0.03% under the baseline assumptions.
+
+| Bending mode | Analytical 9100 mm (Hz) | Analytical 910 mm (Hz) |
 |---:|---:|---:|
 | 1 | 0.31428 | 31.42782 |
 | 2 | 0.86632 | 86.63198 |
@@ -28,24 +36,32 @@ The publisher's case-study excerpt prints 9,100 × 50 × 5 mm. The alternative 9
 | 6 | 5.85748 | 585.74809 |
 | 7 | 7.79842 | 779.84214 |
 
-Keep both cases for comparison. The 910 mm case is unconfirmed, and the published numerical frequency range is still needed to assess the discrepancy. Neither case is selected as the final reproduction geometry.
+For this uniform beam, bending frequencies scale with inverse length squared.
 
-The 30-element FEM results agree with the analytical bending frequencies to within 0.03% for the first seven modes. This validates the beam formulation for these assumptions. It does not establish which length reproduces the paper's reported frequencies. Compare with the original tables or figures before selecting a final length.
+## 6. Problems and discrepancies
 
-## Remaining work
+The publisher excerpt prints 9100 × 50 × 5 mm. The 910 mm alternative places the first seven bending modes much higher in frequency. Both cases are retained. Agreement with analytical frequencies validates the FEM formulation under the assumptions and does not determine the paper's intended length.
 
-- Verify the paper's frequency range, thickness discrepancies, and numerical details against the full paper.
-- Reproduce the simulated experimental model and its modal properties and FRFs after verifying Table 1.
-- Implement and validate IESM and RFM separately after the baseline is established.
+## 7. Open research questions
 
-## Stage 2 — Clean simulated modal data
+- Which geometry and discretisation reproduce the paper's numerical results?
+- What explains individual IESM convergence failures? Limited modal information and poorly conditioned sensitivity systems are possible issues to investigate, not established causes for each case.
 
-The local implementation now generates clean modal datasets for the nominal 5 mm beam and the Table 1 modified-thickness profile. It preserves full eigenvectors, extracts transverse displacements, and selects complete, 29-node and 15-node measurement sets. The latter correspond to the paper's 33.33% and 17.24% incomplete-data cases.
+## 8. Assumptions and limitations
 
-Separate datasets were generated for the printed 9100 mm length and the unconfirmed 910 mm alternative. The 30-element discretisation remains a working interpretation. SciPy mass normalisation is our numerical convention. Raw eigenvector signs are retained.
+The 910 mm case is diagnostic and unconfirmed. The 30-element mesh is a working choice. These baseline notes originated from publisher excerpts and do not establish all Section 4 details.
 
-The complete test suite passed with 34 tests. Dataset dimensions and coordinate mappings were checked. No artificial noise or FRFs were generated.
+## 9. Next steps
 
-### Review and next milestone
+Compare the model against the full reference's numerical results and figures. Preserve both lengths until the discrepancy is resolved. Review the Stage 2 and Stage 3 evidence before implementing IESM and RFM separately.
 
-Stage 2 implementation is complete and awaiting code review and scientific verification. The length/frequency-range discrepancy and discretisation interpretation remain open. Next, implement and validate clean receptance FRFs before beginning IESM or RFM.
+## 10. References and supporting evidence
+
+### Historical Stage 2 record
+
+The previously published Stage 2 note recorded 34 passing tests and checked modal dimensions and coordinate mappings. It described separate nominal and modified datasets for 9100 mm and 910 mm, SciPy mass normalisation and raw eigenvector signs. No noise or FRFs were generated at that stage. Stage 2 was awaiting review at the time of that note. Later FRF work is recorded in the Stage 3/3.5 report.
+
+- [Publisher case-study excerpt](https://www.sciencedirect.com/science/article/pii/S0045794902000172).
+- [Modak et al. (2002)](https://doi.org/10.1016/S0045-7949(02)00017-2).
+- [Reproduction log](../report/reproduction_log.md).
+- [Stage 3 and 3.5 daily report](2026-12-26_stage-03_and_03-5.md).
