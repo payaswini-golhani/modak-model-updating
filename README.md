@@ -94,6 +94,6 @@ The [Day 01 research log](research_log/2026-12-21_day-01.md) records study progr
 
 The [FEM baseline notes](research_log/fem_baseline.md) record the Section 4 study, length comparison, and validation limits.
 
-The [FEM milestone](research_log/2026-12-22_fixed_fixed_fem.md), [variable-thickness milestone](research_log/2026-12-25_variable_thickness.md) and [Stage 3/3.5 report](research_log/2026-12-26_stage-03_and_03-5.md) document the subsequent work. The first two dates are commit-date anchors. The Stage 2 and Stage 3 work dates remain unconfirmed.
+The [FEM milestone](research_log/2026-12-22_fixed_fixed_fem.md), [variable-thickness milestone](research_log/2026-12-25_variable_thickness.md) and [Stage 3/3.5 report](research_log/2026-12-26_stage-03_and_03-5.md) document the subsequent work.
 
 Use `references/study_notes/` for original study notes and `references/papers/` for reference papers. Preserve original documents and check that any files committed to this public repository may be shared.
